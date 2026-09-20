@@ -33,6 +33,7 @@ bool get_bible_verse(uint16_t cur_day_num, PassageInfo *passageinfo){
   JSONVar passage_info_json = JSON.parse(passage_info_payload);
   if (!passage_info_json.hasOwnProperty("passage_id")) return false;
   String passage_str = JSON.stringify(passage_info_json["passage_id"]);
+  memset(passageinfo->passage_id, 0, sizeof(passageinfo->passage_id));
   strncpy(passageinfo->passage_id, passage_str.substring(1, passage_str.length() - 1).c_str(), passage_str.length());
 
   uint8_t verse_content_endpoint_len = strlen(verse_of_the_day_passage_endpoint) + 31;
@@ -44,9 +45,11 @@ bool get_bible_verse(uint16_t cur_day_num, PassageInfo *passageinfo){
   if (!passage_content_json.hasOwnProperty("content") || !passage_content_json.hasOwnProperty("reference")) return false;
   String passage_content = JSON.stringify(passage_content_json["content"]);
   strip_invalid_chars(&passage_content);
+  memset(passageinfo->content, 0, sizeof(passageinfo->content));
   strncpy(passageinfo->content, passage_content.c_str(), passage_content.length());
   
   String passage_reference = JSON.stringify(passage_content_json["reference"]).substring(1, JSON.stringify(passage_content_json["reference"]).length() - 1);
+  memset(passageinfo->passage, 0, sizeof(passageinfo->passage));
   strncpy(passageinfo->passage, passage_reference.c_str(), passage_reference.length());
 
   return true;

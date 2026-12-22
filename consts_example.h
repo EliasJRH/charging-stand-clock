@@ -7,4 +7,4 @@
 #define LONG "long"
 
 // Bible verse api key
-#define YOUVERSION_API_KEY "wqGXpmA5AWjspmYFtH8nPZqkEnFB1hfuRMLHifMILihACftO"
+#define YOUVERSION_API_KEY "key"

@@ -2,8 +2,6 @@
 #include "DEV_Config.h"
 #include "EPD.h"
 #include "GUI_Paint.h"
-#include "imagedata.h"
-#include "imagepainter.h"
 #include "wifihelper.h"
 #include "datetimehelper.h"
 #include "weatherhelper.h"

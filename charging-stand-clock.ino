@@ -1,7 +1,7 @@
 #include <stdlib.h>
-#include "DEV_Config.h"
-#include "EPD.h"
-#include "GUI_Paint.h"
+#include "esp32-waveshare-epd/src/DEV_Config.h"
+#include "esp32-waveshare-epd/src/EPD.h"
+#include "esp32-waveshare-epd/src/GUI_Paint.h"
 #include "wifihelper.h"
 #include "datetimehelper.h"
 #include "weatherhelper.h"
@@ -53,7 +53,7 @@ void loop() {
   // Date and time
   memset(date_buf, 0, sizeof date_buf);
   sprintf(date_buf, "%s %s %u %u", day_names[datetimedayinfo.weekday], month_names[datetimedayinfo.datetime.Month], datetimedayinfo.datetime.Day + 1, datetimedayinfo.datetime.Year);
-  Paint_DrawTime(25, 20, &(datetimedayinfo.datetime), &FontCascadia3, WHITE, BLACK);
+  Paint_DrawTime(25, 20, &(datetimedayinfo.datetime), &FontCascadiaCode, WHITE, BLACK);
   Paint_DrawString_EN(255, 50, datetimedayinfo.amorpm, &Font20, WHITE, BLACK);
   Paint_DrawString_EN(floor((EPD_4IN2_V2_HEIGHT - strlen(date_buf) * Font20.Width) / 2), 80, date_buf, &Font20, WHITE, BLACK);
   
@@ -76,11 +76,12 @@ void loop() {
     get_bible_verse(cur_day_num, &passageinfo);
   }
 
-  int offset = abs(weather.temp) < 10 ? floor(FontCascadia3.Width/2) : 0;
-  offset -= weather.temp < 0 ? floor(FontCascadia3.Width/2) : 0;
-  Paint_DrawNum(90 + offset, 112, weather.temp, &FontCascadia3, BLACK, WHITE);
+  int offset = abs(weather.temp) < 10 ? floor(FontCascadiaCode.Width/2) : 0;
+  offset -= weather.temp < 0 ? floor(FontCascadiaCode.Width/2) : 0;
+  sprintf(temp_buf, "%d", weather.temp);
+  Paint_DrawString_EN(95 + offset, 112, temp_buf, &FontCascadiaCode, WHITE, BLACK);
   Paint_DrawCircle(170 - offset, 127, 4, BLACK, DOT_PIXEL_2X2, DRAW_FILL_EMPTY);
-  Paint_DrawChar(180 - offset, 112, 'C', &FontCascadia3, BLACK, WHITE);
+  Paint_DrawChar(180 - offset, 112, 'C', &FontCascadiaCode, BLACK, WHITE);
 
   memset(feels_like_buf, 0, sizeof feels_like_buf);
   sprintf(feels_like_buf, "Feels like: %d", weather.feels_like);
